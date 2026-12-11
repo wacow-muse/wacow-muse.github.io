@@ -32,6 +32,7 @@ def check_once(url):
         headers={
             "User-Agent": "Muse-Website-Monitor/1.0 (+https://muse.ctrla.me/)",
             "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+            "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
         },
         method="GET",
     )
@@ -42,19 +43,23 @@ def check_once(url):
             response.read(1024)
             status = response.status
         elapsed_ms = round((time.monotonic() - started) * 1000)
+        protected = status in (401, 403, 429)
         return {
-            "up": 200 <= status < 400,
+            # 401/403/429 means the site responded but blocked the monitor
+            # request (common for GitHub Actions IPs); the site itself is up.
+            "up": 200 <= status < 400 or protected,
             "http_status": status,
             "response_ms": elapsed_ms,
-            "error": None,
+            "error": f"HTTP {status}（監測請求被網站防護擋下，網站本身有回應）" if protected else None,
         }
     except urllib.error.HTTPError as exc:
         elapsed_ms = round((time.monotonic() - started) * 1000)
+        protected = exc.code in (401, 403, 429)
         return {
-            "up": 200 <= exc.code < 400,
+            "up": 200 <= exc.code < 400 or protected,
             "http_status": exc.code,
             "response_ms": elapsed_ms,
-            "error": f"HTTP {exc.code}",
+            "error": f"HTTP {exc.code}（監測請求被網站防護擋下，網站本身有回應）" if protected else f"HTTP {exc.code}",
         }
     except Exception as exc:  # DNS, TLS, timeout, connection errors, etc.
         elapsed_ms = round((time.monotonic() - started) * 1000)
