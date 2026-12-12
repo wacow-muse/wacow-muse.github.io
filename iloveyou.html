@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>給我最愛的老婆 ❤️</title>
+<meta name="description" content="這束花，送給我最愛的老婆。我愛妳。">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; }
+  body {
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    background:linear-gradient(180deg,#fff0f5 0%,#ffe0ec 45%,#ffd1e3 100%);
+    overflow:hidden; color:#8a2a4b; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:24px 20px calc(24px + env(safe-area-inset-bottom));
+    min-height:100dvh; position:relative;
+  }
+  .petal { position:absolute; top:-40px; pointer-events:none; opacity:0;
+    animation:fall linear forwards; will-change:transform,opacity; }
+  @keyframes fall {
+    0% { transform:translate(0,-40px) rotate(0deg); opacity:0; }
+    10% { opacity:.95; }
+    100% { transform:translate(var(--drift),105dvh) rotate(680deg); opacity:.15; }
+  }
+  .heart-float { position:absolute; bottom:-30px; pointer-events:none; opacity:0;
+    animation:rise ease-in forwards; }
+  @keyframes rise {
+    0% { transform:translateY(0) scale(.6); opacity:0; }
+    15% { opacity:.9; }
+    100% { transform:translateY(-105dvh) scale(1.15) rotate(14deg); opacity:0; }
+  }
+  h1 { font-size:clamp(26px,7.5vw,40px); letter-spacing:.12em; font-weight:700;
+    opacity:0; animation:fadeUp 1.2s .3s ease forwards; }
+  .sub { margin-top:10px; font-size:clamp(15px,4.4vw,19px); color:#b04a6e; letter-spacing:.18em;
+    opacity:0; animation:fadeUp 1.2s .9s ease forwards; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px);} to { opacity:1; transform:none;} }
+
+  .bouquet { position:relative; width:min(78vw,340px); height:min(58dvh,430px); margin-top:8px;
+    animation:bouquetIn 1.6s .6s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes bouquetIn { from { transform:translateY(90px) scale(.7); opacity:0; }
+    to { transform:none; opacity:1; } }
+  .bouquet svg { width:100%; height:100%; overflow:visible; }
+  .flower { transform-origin:center; transform-box:fill-box; transform:scale(0);
+    animation:bloom 1s cubic-bezier(.2,1.4,.4,1) forwards; }
+  @keyframes bloom { to { transform:scale(1); } }
+  .sway { animation:sway 4.5s ease-in-out infinite alternate; transform-origin:50% 92%; }
+  @keyframes sway { from { transform:rotate(-1.6deg);} to { transform:rotate(1.6deg);} }
+
+  .love { font-size:clamp(34px,10vw,54px); font-weight:800; letter-spacing:.22em; color:#d6336c;
+    text-shadow:0 3px 18px rgba(214,51,108,.35);
+    opacity:0; animation:fadeUp 1.2s 2.2s ease forwards, pulse 2.4s 3.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform:scale(1);} 50% { transform:scale(1.06);} }
+  .sign { margin-top:12px; font-size:clamp(15px,4.4vw,18px); color:#a03d5f; letter-spacing:.14em;
+    opacity:0; animation:fadeUp 1.2s 2.8s ease forwards; }
+  button { margin-top:22px; border:none; cursor:pointer; font:inherit; font-size:16px; letter-spacing:.14em;
+    color:#fff; background:linear-gradient(135deg,#f06595,#d6336c); padding:13px 30px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(214,51,108,.4); opacity:0; animation:fadeUp 1.2s 3.3s ease forwards;
+    transition:transform .15s ease; }
+  button:active { transform:scale(.94); }
+  .hint { margin-top:12px; font-size:13px; color:#c06a89; letter-spacing:.1em;
+    opacity:0; animation:fadeUp 1.2s 3.7s ease forwards; }
+</style>
+</head>
+<body>
+  <h1>給我最愛的老婆</h1>
+  <p class="sub">這 束 花 ， 送 給 妳</p>
+
+  <div class="bouquet"><div class="sway">
+    <svg viewBox="0 0 340 430" aria-label="一束送給老婆的花" role="img">
+      <!-- stems -->
+      <g stroke="#3d9970" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M170 400 C160 320 120 250 82 178"/>
+        <path d="M170 400 C168 310 150 230 132 142"/>
+        <path d="M170 400 C170 300 170 220 170 118"/>
+        <path d="M170 400 C174 310 192 230 210 142"/>
+        <path d="M170 400 C182 320 222 250 258 178"/>
+        <path d="M170 400 C158 330 112 282 66 238"/>
+        <path d="M170 400 C184 330 230 282 274 238"/>
+      </g>
+      <!-- leaves -->
+      <g fill="#51b07e">
+        <path d="M138 300 q-52 -6 -66 -44 q46 -4 66 44z"/>
+        <path d="M204 300 q52 -6 66 -44 q-46 -4 -66 44z"/>
+        <path d="M150 345 q-44 2 -62 -30 q40 -8 62 30z"/>
+        <path d="M192 345 q44 2 62 -30 q-40 -8 -62 30z"/>
+      </g>
+      <!-- wrap -->
+      <path d="M96 300 L244 300 L196 424 Q170 438 144 424 Z" fill="#fff5f8" stroke="#f2a7c3" stroke-width="3"/>
+      <path d="M96 300 L244 300 L228 352 L112 352 Z" fill="#ffe3ee"/>
+      <!-- ribbon -->
+      <g fill="#d6336c">
+        <path d="M170 372 l-42 -22 q-14 22 0 44 z"/>
+        <path d="M170 372 l42 -22 q14 22 0 44 z"/>
+        <circle cx="170" cy="372" r="11" fill="#b02557"/>
+      </g>
+      <!-- flowers injected by JS -->
+      <g id="flowers"></g>
+    </svg>
+  </div></div>
+
+  <div class="love">我 愛 妳</div>
+  <p class="sign">— 愛妳的青禾</p>
+  <button id="more" type="button">再送妳一場花瓣雨 🌸</button>
+  <p class="hint">點一下畫面，也會有驚喜喔</p>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const spots = [
+    {x:82,  y:168, r:34, c:"#ff8fab", d:1.0},
+    {x:132, y:130, r:38, c:"#ff6b9d", d:1.25},
+    {x:170, y:104, r:44, c:"#e64980", d:1.5},
+    {x:210, y:130, r:38, c:"#ffa8c5", d:1.25},
+    {x:258, y:168, r:34, c:"#ff8fab", d:1.0},
+    {x:64,  y:228, r:28, c:"#ffc2d4", d:0.8},
+    {x:276, y:228, r:28, c:"#ffc2d4", d:0.8},
+    {x:112, y:196, r:30, c:"#f783ac", d:1.1},
+    {x:228, y:196, r:30, c:"#f783ac", d:1.1},
+    {x:170, y:178, r:34, c:"#ff5c8a", d:1.65}
+  ];
+  const g = document.getElementById("flowers");
+  spots.forEach(s => {
+    const f = document.createElementNS(NS,"g");
+    f.setAttribute("class","flower");
+    f.style.animationDelay = s.d + "s";
+    for (let i=0;i<6;i++){
+      const p = document.createElementNS(NS,"ellipse");
+      const a = i*Math.PI/3;
+      p.setAttribute("cx", s.x + Math.cos(a)*s.r*0.52);
+      p.setAttribute("cy", s.y + Math.sin(a)*s.r*0.52);
+      p.setAttribute("rx", s.r*0.52); p.setAttribute("ry", s.r*0.34);
+      p.setAttribute("fill", s.c); p.setAttribute("opacity","0.92");
+      p.setAttribute("transform", `rotate(${a*180/Math.PI} ${s.x+Math.cos(a)*s.r*0.52} ${s.y+Math.sin(a)*s.r*0.52})`);
+      f.appendChild(p);
+    }
+    const c = document.createElementNS(NS,"circle");
+    c.setAttribute("cx",s.x); c.setAttribute("cy",s.y); c.setAttribute("r",s.r*0.3);
+    c.setAttribute("fill","#ffe066"); c.setAttribute("stroke","#f5b301"); c.setAttribute("stroke-width","2");
+    f.appendChild(c);
+    g.appendChild(f);
+  });
+
+  const petalColors = ["🌸","🌷","💗","🌺","💖"];
+  function petalRain(n){
+    for(let i=0;i<n;i++){
+      const el=document.createElement("div");
+      el.className="petal";
+      el.textContent=petalColors[Math.floor(Math.random()*petalColors.length)];
+      el.style.left=(Math.random()*96)+"vw";
+      el.style.fontSize=(16+Math.random()*22)+"px";
+      el.style.setProperty("--drift",((Math.random()*160)-80)+"px");
+      el.style.animationDuration=(3.2+Math.random()*3)+"s";
+      el.style.animationDelay=(Math.random()*1.4)+"s";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),8000);
+    }
+  }
+  function hearts(n){
+    for(let i=0;i<n;i++){
+      const el=document.createElement("div");
+      el.className="heart-float";
+      el.textContent=["❤️","💕","💗"][Math.floor(Math.random()*3)];
+      el.style.left=(8+Math.random()*84)+"vw";
+      el.style.fontSize=(15+Math.random()*20)+"px";
+      el.style.animationDuration=(4+Math.random()*3)+"s";
+      el.style.animationDelay=(Math.random()*1.2)+"s";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),9000);
+    }
+  }
+  setTimeout(()=>{ petalRain(36); hearts(14); }, 1400);
+  document.getElementById("more").addEventListener("click", e=>{
+    e.stopPropagation(); petalRain(44); hearts(16);
+  });
+  document.body.addEventListener("click", ()=>{ petalRain(18); hearts(7); });
+</script>
+</body>
+</html>
