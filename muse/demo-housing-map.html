@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>房屋代銷互動範例｜板橋生活圈 × Google Map × Open Data</title>
+<meta name="description" content="Muse 教學第二課應用範例：房屋代銷案場頁，結合區域行情欄位、周邊美食、Google Map 互動與政府 Open Data 來源。">
+<style>
+:root{--ink:#10243e;--muted:#5b6b82;--blue:#1457d9;--blue2:#0b3fa8;--sky:#e8f0fe;--line:#cfddf5;--accent:#ff8a3d;--green:#0e9f6e;--paper:#f7faff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(135deg,#0b3fa8,#1457d9 55%,#4f8cff);color:#fff;padding:clamp(28px,6vw,56px) 20px 34px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.badge{display:inline-block;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);padding:7px 16px;border-radius:999px;font-weight:800;letter-spacing:.16em;font-size:13px}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.12;margin:18px 0 12px}
+.lead{color:#dbe8ff;font-size:clamp(16px,2.4vw,21px);line-height:1.7;max-width:860px}
+main{padding:28px 0 54px}
+.notice{background:#fff4e8;border:1.5px solid #ffd3ab;color:#7a4512;border-radius:16px;padding:15px 18px;line-height:1.65;margin-bottom:22px}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 16px 40px rgba(16,36,62,.07)}
+.panel h2{font-size:24px;margin-bottom:6px}
+.panel .sub{color:var(--muted);line-height:1.65;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 18px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--blue2);font:inherit;font-weight:800;padding:9px 16px;border-radius:999px;cursor:pointer}
+.chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.place{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:16px;cursor:pointer;font:inherit;color:var(--ink);transition:.15s}
+.place:hover{transform:translateY(-2px);border-color:#9dbdea}
+.place.active{border-color:var(--blue);background:var(--sky);box-shadow:0 10px 24px rgba(20,87,217,.16)}
+.place .cat{color:var(--blue);font-weight:900;font-size:13px;letter-spacing:.12em}
+.place h3{font-size:19px;margin:6px 0}
+.place p{color:var(--muted);line-height:1.55;font-size:14.5px}
+.mapbox{position:sticky;top:18px}
+iframe{width:100%;height:430px;border:0;border-radius:18px;background:var(--sky)}
+.detail{margin-top:16px;background:var(--sky);border-radius:16px;padding:16px 18px;line-height:1.65}
+.detail b{color:var(--blue2)}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.btn{display:inline-block;text-decoration:none;font-weight:900;border-radius:999px;padding:10px 16px;background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue2);border:1.5px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.stat .v{font-size:24px;font-weight:900;color:var(--blue2)}
+.stat .k{color:var(--muted);line-height:1.5;margin-top:4px;font-size:14px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 44px;gap:10px;align-items:center;margin:11px 0;color:var(--muted);font-size:14.5px}
+.bar{height:13px;background:var(--sky);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--accent));border-radius:999px}
+.sources{margin-top:22px}
+.sources li{margin:0 0 10px 1.25em;line-height:1.65;color:var(--muted)}
+a{color:var(--blue);font-weight:700}
+footer{color:#8aa0bd;font-size:14px;line-height:1.8;padding:0 0 34px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.mapbox{position:static}iframe{height:360px}}
+@media(max-width:560px){.cards,.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="badge">MUSE 教學 · 第二課應用範例</span>
+  <h1>板橋生活圈<br>房屋代銷互動頁</h1>
+  <p class="lead">把「區域行情、周邊美食、交通生活」放進同一個頁面：點左邊卡片，右邊 Google Map 立刻跳到那個地點，客戶不用自己開地圖慢慢找。</p>
+</div></header>
+
+<main class="wrap">
+  <div class="notice"><b>示範說明：</b>本頁地點為真實地名，行情圖表為版面示範資料、不是即時成交價。正式案場上線時，請改接內政部實價登錄 Open Data，並標示資料期間、樣本數與出處。</div>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>1. 選一個生活圈亮點</h2>
+      <p class="sub">先用分類篩選，再點卡片。這個互動不需要寫後端，單一 HTML 就能完成。</p>
+      <div class="chips" id="chips"></div>
+      <div class="cards" id="cards"></div>
+
+      <h2 style="margin-top:30px">2. 區域行情怎麼呈現</h2>
+      <p class="sub">正式版從實價登錄 CSV 計算：行政區、交易期間、建物型態先篩選，再算中位數單價與成交筆數，避免被單一特殊交易拉偏。</p>
+      <div class="stats">
+        <div class="stat"><div class="v">中位數單價</div><div class="k">接 Open Data 後自動計算，單位：萬／坪</div></div>
+        <div class="stat"><div class="v">成交筆數</div><div class="k">同時顯示樣本數，筆數太少要提醒</div></div>
+        <div class="stat"><div class="v">資料期間</div><div class="k">標明季度與更新日，不假裝即時</div></div>
+      </div>
+      <div style="margin-top:18px" aria-label="示範圖表">
+        <div class="bar-row"><span>新板特區</span><div class="bar"><i style="width:92%"></i></div><span>示範</span></div>
+        <div class="bar-row"><span>府中商圈</span><div class="bar"><i style="width:78%"></i></div><span>示範</span></div>
+        <div class="bar-row"><span>江子翠</span><div class="bar"><i style="width:70%"></i></div><span>示範</span></div>
+        <div class="bar-row"><span>亞東醫院</span><div class="bar"><i style="width:64%"></i></div><span>示範</span></div>
+      </div>
+    </section>
+
+    <section class="panel mapbox">
+      <h2>Google Map 線上互動</h2>
+      <p class="sub">地圖用嵌入方式顯示；下方按鈕會把「地點＋關鍵字」送到 Google Maps 搜尋，美食、咖啡、學校、公園都能即時查。</p>
+      <iframe id="map" title="Google Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=%E6%9D%BF%E6%A9%8B%E8%BB%8A%E7%AB%99&output=embed"></iframe>
+      <div class="detail" id="detail"></div>
+      <div class="btns" id="nearby"></div>
+    </section>
+  </div>
+
+  <section class="panel sources">
+    <h2>3. Open Data 從哪裡接</h2>
+    <p class="sub">先用官方資料，再談美化。每一筆對外數字都要能回答：來源是誰、期間到哪、怎麼算的。</p>
+    <ul>
+      <li><b>區域行情：</b><a href="https://plvr.land.moi.gov.tw/Index" target="_blank" rel="noopener">內政部不動產成交案件實際資訊資料供應系統</a>，下載實價登錄批次資料（CSV／XML），依行政區與期間彙總；對外以區間與中位數呈現，不逐筆曝光門牌。</li>
+      <li><b>政府資料總入口：</b><a href="https://data.nat.gov.tw/dataset/25119" target="_blank" rel="noopener">政府資料開放平臺：不動產買賣實價登錄批次資料</a>，注意授權與顯名聲明。</li>
+      <li><b>周邊餐飲：</b><a href="http://data.nat.gov.tw/dataset/162430" target="_blank" rel="noopener">新北市餐飲業者開放資料</a>可做店家清單基礎，再用 Google Maps 補即時搜尋與路線；舊資料要先驗證店家是否還在營業。</li>
+      <li><b>更新方式：</b>由 Muse 排程檢查新一期資料，重新計算後更新 GitHub Pages；資料沒更新時，頁面保留「資料期間」標示，不 silently 變成舊數字冒充新行情。</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" href="lesson-02-github-first-page.html">回到第二課投影片</a>
+      <a class="btn ghost" href="index.html">課程目錄</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Muse 教學第二課範例 · 單一 HTML、零後端 · 地圖資料 © Google，開放資料依各提供機關授權標示出處</footer>
+
+<script>
+const places=[
+ {cat:"交通",name:"板橋車站",q:"板橋車站",desc:"台鐵、高鐵、捷運板南線與環狀線交會，通勤賣點一張圖說清楚。"},
+ {cat:"交通",name:"府中站",q:"捷運府中站",desc:"府中商圈與舊城生活圈，市場、餐飲、公車路線密集。"},
+ {cat:"交通",name:"江子翠站",q:"捷運江子翠站",desc:"往台北市區方向的住宅聚落，河濱與公園生活是加分項。"},
+ {cat:"美食",name:"南雅夜市",q:"南雅夜市 板橋",desc:"下班後的生活感：小吃、宵夜與在地人氣，適合拍成生活圈短片。"},
+ {cat:"美食",name:"黃石市場",q:"板橋黃石市場",desc:"傳統市場與老店小吃，呈現「住這裡每天怎麼吃、怎麼買」。"},
+ {cat:"美食",name:"府中商圈美食",q:"府中商圈 美食 板橋",desc:"用 Google Maps 即時搜尋餐廳，不必自己維護一份容易過期的名單。"},
+ {cat:"生活",name:"新北市立圖書館總館",q:"新北市立圖書館總館",desc:"親子與自修空間，是家庭客群很有感的生活配套。"},
+ {cat:"生活",name:"435 藝文特區",q:"板橋435藝文特區",desc:"展覽、草地與假日活動，補上案場周邊的休閒想像。"},
+ {cat:"行情",name:"新板特區",q:"新板特區 板橋",desc:"行情頁的錨點區域：正式版在此顯示實價登錄中位數、筆數與期間。"},
+ {cat:"行情",name:"亞東醫院生活圈",q:"亞東醫院站 板橋",desc:"醫療、捷運與住宅需求交會，適合做不同生活圈的行情比較。"}
+];
+const cats=["全部","交通","美食","生活","行情"];
+let cat="全部", current=places[0];
+const chips=document.getElementById('chips'),cards=document.getElementById('cards'),
+      map=document.getElementById('map'),detail=document.getElementById('detail'),nearby=document.getElementById('nearby');
+function enc(s){return encodeURIComponent(s)}
+function renderChips(){
+  chips.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
+}
+function select(p){
+  current=p;
+  map.src=`https://www.google.com/maps?q=${enc(p.q)}&output=embed`;
+  detail.innerHTML=`<b>${p.name}</b>（${p.cat}）<br>${p.desc}`;
+  const keys=["美食","咖啡","學校","公園","停車場"];
+  nearby.innerHTML=`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${enc(p.q)}">在 Google Maps 開啟</a>`+
+    keys.map(k=>`<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${enc(p.name+' 附近 '+k)}">附近${k}</a>`).join('');
+  renderCards();
+}
+function renderCards(){
+  const list=places.filter(p=>cat==="全部"||p.cat===cat);
+  cards.innerHTML=list.map(p=>`<button class="place ${p===current?'active':''}" data-name="${p.name}">
+    <div class="cat">${p.cat}</div><h3>${p.name}</h3><p>${p.desc}</p></button>`).join('');
+  cards.querySelectorAll('button').forEach(b=>b.onclick=()=>select(places.find(p=>p.name===b.dataset.name)));
+}
+function render(){renderChips();renderCards()}
+render();select(current);
+</script>
+</body>
+</html>
