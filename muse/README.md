@@ -26,5 +26,5 @@
 ## 課程清單
 
 1. **第一課**（lesson-01-getting-started.html）：申請介紹 muse.ai、查看點數／用量、隱私教學、申請 Muse Mail、第一次寄信、測試任務（工作日 17:35 下班打卡 email 提醒）
-2. **第二課**（lesson-02-github-first-page.html）：把想法即時具現化的成果表達、用 Muse 申請 GitHub、放上第一個頁面（GitHub Pages／自訂網域），房屋代銷應用範例（區域行情、周邊美食、Google Map 互動、Open Data），互動範例頁 demo-housing-map.html（板橋生活圈）
+2. **第二課**（lesson-02-github-first-page.html）：把想法即時具現化的成果表達、用 Muse 申請 GitHub、放上第一個頁面（GitHub Pages／自訂網域），房屋代銷應用範例（區域行情、周邊美食、Google Map 互動、Open Data），互動範例頁 demo-housing-map.html（板橋生活圈），並附送花動畫頁（../iloveyou.html）實際截圖作為生活範例
 3. 第三課：待定
