@@ -1,0 +1,30 @@
+# Muse 教學文件
+
+放在 GitHub Pages 站點的 `muse/` 資料夾，公開網址：https://muse.ctrla.me/muse/
+
+## 檔案命名規則（後續課程沿用）
+
+- 課程目錄：`muse/index.html`
+- 第一課：`muse/lesson-01-getting-started.html`
+- 第二課：`muse/lesson-02-<英文主題>.html`（待建立）
+- 第三課：`muse/lesson-03-<英文主題>.html`（待建立）
+- 之後依序 `lesson-04-...`、`lesson-05-...`
+
+新增一課時：建立新的 `lesson-XX-*.html`，並更新 `muse/index.html` 把該課從「敬請期待」改成連結。
+
+## 統一版面
+
+參考 [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) 的作法：
+
+- 單一 HTML 檔案，CSS/JS 全部 inline，零依賴、不用 build
+- 16:9 投影片版面，手機自動改為直式捲動
+- 藍色專業風格（Blue Professional 方向）：深藍 `#0b3fa8`、主藍 `#1457d9`、橘色點綴 `#ff8a3d`、淺藍底 `#f7faff`
+- 每頁固定結構：kicker 小標 → 大標題 → 內容卡片／步驟／範例指令框 → 頁尾（課程名＋頁碼）
+- 翻頁：方向鍵、空白鍵、上一頁／下一頁按鈕、手機滑動；頂部進度條與頁碼計數
+- 列印時每頁自動分頁
+
+## 課程清單
+
+1. **第一課**（lesson-01-getting-started.html）：申請介紹 muse.ai、查看點數／用量、隱私教學、申請 Muse Mail、第一次寄信、測試任務（工作日 17:35 下班打卡 email 提醒）
+2. 第二課：待定
+3. 第三課：待定
