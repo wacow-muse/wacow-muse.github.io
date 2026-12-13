@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muse 教學｜第三課：自動填表、自動回應、WhatsApp 綁定</title>
+<meta name="description" content="Muse 第三課：以建設公司客服系統為真實案例，從一句話需求、提示詞提交 VS Code 開發、知識庫、兩個 Chrome 測試、自動填表與自動回應，到 WhatsApp 綁定通知，完整流程附 4 倍速 DEMO 影片。">
+<style>
+:root{
+  --ink:#10243e; --muted:#5b6b82; --blue:#1457d9; --blue2:#0b3fa8;
+  --sky:#e8f0fe; --line:#cfddf5; --accent:#ff8a3d; --green:#0e9f6e;
+  --paper:#f7faff; --card:#ffffff; --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  background:#0a1f3d;color:var(--ink);overflow:hidden}
+#progress{position:fixed;top:0;left:0;height:5px;background:linear-gradient(90deg,var(--blue),var(--accent));
+  width:0;z-index:50;transition:width .35s ease}
+.deck{height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px}
+.slide{display:none;width:min(1180px,100%);aspect-ratio:16/9;max-height:calc(100dvh - 96px);
+  background:var(--paper);border-radius:28px;position:relative;overflow:hidden;
+  padding:clamp(26px,4.5vw,58px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.slide.active{display:flex;flex-direction:column;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.995)}to{opacity:1;transform:none}}
+.slide::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;
+  background:linear-gradient(90deg,var(--blue),#4f8cff,var(--accent))}
+.kicker{color:var(--blue);font-weight:800;letter-spacing:.22em;font-size:clamp(12px,1.5vw,15px);margin-bottom:14px}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:1.08;letter-spacing:.01em}
+h2{font-size:clamp(30px,4.6vw,54px);line-height:1.15;margin-bottom:18px}
+h2 .hl{color:var(--blue)}
+.lead{font-size:clamp(18px,2.5vw,28px);line-height:1.65;color:var(--muted);max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .icon{font-size:34px;margin-bottom:12px}
+.card h3{font-size:clamp(18px,2.2vw,24px);margin-bottom:8px}
+.card p,.card li{color:var(--muted);line-height:1.65;font-size:clamp(15px,1.8vw,19px)}
+ol.steps{margin:8px 0 0 1.3em}
+ol.steps li{font-size:clamp(17px,2.3vw,25px);line-height:1.75;margin-bottom:8px}
+ol.steps b{color:var(--blue2)}
+.prompt{background:#0d2b57;color:#eaf2ff;border-radius:18px;padding:22px 26px;margin-top:22px;
+  font-size:clamp(17px,2.4vw,27px);line-height:1.65;box-shadow:inset 0 0 0 1.5px #2c5aa8}
+.prompt small{display:block;color:#9dbdea;font-size:.62em;letter-spacing:.18em;margin-bottom:8px}
+.note{margin-top:20px;background:#fff4e8;border:1.5px solid #ffd3ab;color:#7a4512;
+  border-radius:16px;padding:16px 20px;line-height:1.65;font-size:clamp(15px,1.9vw,20px)}
+.ok{margin-top:20px;background:#e8f8f1;border:1.5px solid #a9e5cb;color:#075e3f;
+  border-radius:16px;padding:16px 20px;line-height:1.65;font-size:clamp(15px,1.9vw,20px)}
+ul.tick{list-style:none;margin-top:6px}
+ul.tick li{font-size:clamp(16px,2.1vw,23px);line-height:1.7;padding-left:1.5em;position:relative;margin-bottom:8px}
+ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+ul.warn li::before{content:"!";color:#d97706}
+a{color:var(--blue);font-weight:700}
+.footer{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;gap:16px;
+  color:#8aa0bd;font-size:14px;letter-spacing:.08em}
+.cover{background:linear-gradient(135deg,#0b3fa8 0%,#1457d9 55%,#4f8cff 100%);color:#fff}
+.cover .kicker{color:#bcd4ff}.cover .lead{color:#dbe8ff}
+.cover .footer{color:#bcd4ff}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);
+  padding:8px 18px;border-radius:999px;font-weight:800;letter-spacing:.18em;margin-bottom:22px}
+.big-emoji{font-size:clamp(56px,9vw,110px);line-height:1;margin:18px 0}
+.nav{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;
+  display:flex;align-items:center;justify-content:center;gap:16px}
+.nav button{border:none;cursor:pointer;font:inherit;font-weight:800;letter-spacing:.1em;
+  background:#fff;color:var(--blue2);padding:12px 26px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.nav button:active{transform:scale(.94)}
+.nav button:disabled{opacity:.35}
+#counter{color:#cfe0fa;font-weight:800;letter-spacing:.14em;min-width:74px;text-align:center}
+@media (max-width:760px){
+  .deck{padding:10px 10px 74px}
+  .slide{aspect-ratio:auto;height:100%;max-height:none;border-radius:22px;overflow-y:auto}
+  .grid,.grid2{grid-template-columns:1fr}
+  .footer{flex-direction:column;gap:4px}
+}
+@media print{
+  body{overflow:visible;background:#fff}.nav,#progress{display:none}
+  .deck{display:block;height:auto;padding:0}
+  .slide{display:flex!important;page-break-after:always;box-shadow:none;max-height:none;margin-bottom:20px}
+}
+
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.timeline .card{text-align:center}
+.timeline .t{font-size:clamp(26px,3.4vw,40px);font-weight:900;color:var(--blue)}
+.flow{display:flex;align-items:stretch;gap:12px;margin-top:26px}
+.flow .card{flex:1;text-align:center}
+.flow .arrow{align-self:center;font-size:28px;color:var(--accent);font-weight:900}
+code{background:var(--sky);color:var(--blue2);padding:2px 8px;border-radius:8px;font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+.demo-link{display:inline-block;margin-top:22px;background:var(--accent);color:#fff;text-decoration:none;
+  padding:16px 28px;border-radius:999px;font-size:clamp(17px,2.3vw,23px);box-shadow:0 14px 34px rgba(255,138,61,.35)}
+
+@media(max-width:760px){.timeline{grid-template-columns:1fr 1fr}.flow{flex-direction:column}.flow .arrow{transform:rotate(90deg)}}
+
+video.demo{width:100%;max-height:52dvh;border-radius:20px;background:#10243e;box-shadow:0 24px 54px rgba(16,36,62,.28)}
+.kb{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.kb .card{padding:16px;text-align:center}
+.kb .icon{font-size:28px;margin-bottom:6px}
+@media(max-width:760px){.kb{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<main class="deck" id="deck">
+<section class="slide cover">
+  <div><span class="badge">MUSE 教學 · 第三課</span></div>
+  <h1>自動填表、自動回應<br>客服系統從設計到測試</h1>
+  <p class="lead" style="margin-top:22px">用一個真實案例走完整流程：建設公司客戶服務系統——一句話下需求、寫提示詞給 VS Code 開發、放知識庫、兩個 Chrome 同時測試、自動回應，再綁 WhatsApp 通知管理者。</p>
+  <div class="footer"><span>MUSE 教學文件</span><span>LESSON 03 · AUTO SERVICE</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">01 · 成果先行</div>
+  <h2>這一課完成後，<span class="hl">你會得到什麼</span></h2>
+  <div class="grid">
+    <div class="card"><div class="icon">📝</div><h3>客戶需求單</h3><p>住戶手機填單送出，馬上拿到案件編號，可查進度。</p></div>
+    <div class="card"><div class="icon">🖥️</div><h3>管理後台</h3><p>左右一頁作業，30 秒自動更新，新單進來跳提示。</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>自動填表＋回應</h3><p>Muse 前台送測試單、後台監視，知識庫帶出回應。</p></div>
+  </div>
+  <div class="ok">全程不用先學程式：你負責說清楚需求與驗收，Muse 寫提示詞、VS Code／Gemini 寫程式，Muse 再幫你測試找 bug。</div>
+  <div class="footer"><span>第三課</span><span>02</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">02 · 需求一句話</div>
+  <h2>先把想要的畫面，<span class="hl">說給 Muse 聽</span></h2>
+  <div class="prompt"><small>真實案例當時的需求，大意是這樣</small>「我們先做客服頁自動化：一個客戶需求單、一個管理後台，後台 30 秒自動更新，客戶送單進來就出現。我們是建設公司，客戶會問保固廠商、建材、油漆色碼、馬桶，系統有資料就能自動帶出回應。後台清單跟回應左右呈現，一頁完成作業。」</div>
+  <ul class="tick" style="margin-top:20px">
+    <li>講清楚四件事：<b>誰用、做什麼、畫面怎麼排、資料從哪來</b>。</li>
+    <li>不用講技術名詞，Muse 會把需求整理成開發提示詞。</li>
+  </ul>
+  <div class="footer"><span>第三課</span><span>03</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">03 · 系統設計</div>
+  <h2>前台收單，<span class="hl">後台一頁作業</span></h2>
+  <div class="grid2">
+    <div class="card"><div class="icon">📱</div><h3>客戶需求單（前台）</h3>
+      <p>姓名、手機、建案、棟別樓層戶別、問題類別、描述、照片上傳。送出顯示案件編號（如 CS-20261213-0002），可用編號＋手機查進度。</p></div>
+    <div class="card"><div class="icon">🗂️</div><h3>管理後台（左右分割）</h3>
+      <p>左邊案件清單、右邊詳情與回應，不跳頁。每 <b>30 秒自動更新</b>，新案件頂部醒目標示＋提示，編輯中的回應不被清掉。狀態：新進／處理中／已回覆／已結案。</p></div>
+  </div>
+  <div class="note">設計原則：客戶端越簡單越好；客服端一頁完成，不用在清單與詳情之間來回跳。</div>
+  <div class="footer"><span>第三課</span><span>04</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">04 · 知識庫</div>
+  <h2>客戶會問的，<span class="hl">就是知識庫要放的</span></h2>
+  <div class="kb">
+    <div class="card"><div class="icon">🛡️</div><h3>保固廠商</h3><p>工項、廠商、電話、保固年限、叫修流程</p></div>
+    <div class="card"><div class="icon">🎨</div><h3>油漆色碼</h3><p>廠牌、色號、適用位置、光澤度</p></div>
+    <div class="card"><div class="icon">🚽</div><h3>衛浴設備</h3><p>馬桶、龍頭廠牌型號、維修廠商</p></div>
+    <div class="card"><div class="icon">🪵</div><h3>建材資料</h3><p>地板、磁磚型號規格、供應商</p></div>
+    <div class="card"><div class="icon">🍳</div><h3>廚具</h3><p>瓦斯爐、抽油煙機型號與維修</p></div>
+    <div class="card"><div class="icon">🚪</div><h3>門窗五金</h3><p>大門門鎖、電子鎖型號</p></div>
+    <div class="card"><div class="icon">🏊</div><h3>公共設施</h3><p>開放時間、管理中心、維修聯絡</p></div>
+    <div class="card"><div class="icon">📋</div><h3>保固政策 FAQ</h3><p>保固範圍、報修流程、時效承諾</p></div>
+  </div>
+  <p class="lead" style="margin-top:20px">每筆知識寫成<b>可直接寄給客戶的句子</b>，加上關鍵字；開案件時依建案＋類別＋關鍵字自動帶出建議。</p>
+  <div class="footer"><span>第三課</span><span>05</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">05 · 提交開發</div>
+  <h2>提示詞寫好，<span class="hl">交給 VS Code／Gemini</span></h2>
+  <p class="lead">Muse 把需求整理成一份開發提示詞，你整份貼給 VS Code 或 Gemini 就能開始。重點清單：</p>
+  <ul class="tick">
+    <li><b>前台欄位與驗證</b>：必填、手機格式、照片限制、防重複送出。</li>
+    <li><b>後台版面</b>：左右分割、30 秒 AJAX 輪詢、不中斷編輯。</li>
+    <li><b>知識庫比對</b>：建案＋類別＋關鍵字，點選帶入回應框，<b>不自動寄出</b>。</li>
+    <li><b>權限與紀錄</b>：登入、角色、操作紀錄、客戶個資保護。</li>
+    <li>要求先給<b>資料庫結構與頁面清單</b>確認，再開始寫程式。</li>
+  </ul>
+  <div class="footer"><span>第三課</span><span>06</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">06 · 重要觀念</div>
+  <h2>兩個 Chrome，<span class="hl">同時動作</span></h2>
+  <div class="grid2">
+    <div class="card"><div class="icon">🌐</div><h3>Chrome A：前台送單</h3><p>模擬客戶，從需求單逐筆送出測試資料，每筆間隔約 30 秒。</p></div>
+    <div class="card"><div class="icon">👀</div><h3>Chrome B：後台監視</h3><p>停在案件管理頁不離開，靠 30 秒自動更新看新單進來，逐筆回應。</p></div>
+  </div>
+  <div class="note">關鍵：<b>後台不要跑去前台</b>。同一個分頁來回切，登入狀態容易失效，也看不到「新單自動出現」的效果。分工固定，測試才像真實情境。</div>
+  <div class="footer"><span>第三課</span><span>07</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">07 · 自動填表</div>
+  <h2>Muse 從前台，<span class="hl">逐筆送測試資料</span></h2>
+  <div class="prompt"><small>範例指令</small>「從這幫我送 3 筆資料：油漆色碼、馬桶漏水保固、健身房跑步機故障，每筆間隔 30 秒。」</div>
+  <ul class="tick" style="margin-top:20px">
+    <li>測試資料統一標示「<b>測試-</b>」前綴，假姓名、假手機，不碰真實客戶。</li>
+    <li>題目要涵蓋：知識庫有的（油漆、馬桶、建材）、沒有的（太陽能回饋金），兩種都要測。</li>
+    <li>每筆記錄案件編號與送出時間，後台對照是否準時出現。</li>
+  </ul>
+  <div class="footer"><span>第三課</span><span>08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">08 · 自動回應</div>
+  <h2>新單進來，<span class="hl">知識庫帶出回應</span></h2>
+  <ol class="steps">
+    <li>後台清單自動出現新案件，跳「收到新案件」提示。</li>
+    <li>點開案件，右側顯示詳情與<b>知識庫建議</b>（依類別＋關鍵字比對）。</li>
+    <li>點選建議，內容<b>帶入回應框</b>，可再編輯。</li>
+    <li>寄送方式選「僅記錄」送出（測試不真寄），狀態改<b>已回覆</b>，加內部備註。</li>
+    <li>知識庫沒有的題目：回覆已收到、專人聯繫，<b>不編造色碼或廠商</b>。</li>
+  </ol>
+  <div class="footer"><span>第三課</span><span>09</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">09 · DEMO 影片</div>
+  <h2>實際錄影，<span class="hl">4 倍速 19 秒看完</span></h2>
+  <video class="demo" src="assets/lesson-03-demo-4x.mp4" controls playsinline preload="metadata"></video>
+  <p class="lead" style="margin-top:16px">後台監視畫面：新案件自動出現、點開、知識庫帶出、回應送出。原速錄影後加速 4 倍，方便教學與分享。</p>
+  <div class="footer"><span>第三課</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">10 · WHATSAPP 綁定</div>
+  <h2>綁好 WhatsApp，<span class="hl">管理者即時收到通知</span></h2>
+  <ol class="steps">
+    <li>在 Muse 裡開啟 WhatsApp 連接，依畫面指示完成綁定（掃碼或驗證）。</li>
+    <li>綁定後，Muse 可以用 WhatsApp 通知你，也能在 WhatsApp 對話裡接指令。</li>
+    <li>通知原則：<b>新案件、異常、待確認才通知；正常保持安靜</b>，不洗版。</li>
+  </ol>
+  <div class="ok">實例：網站監測異常與恢復、漏打卡、新客服案件，都只在需要你注意時才跳 WhatsApp。</div>
+  <div class="footer"><span>第三課</span><span>11</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">11 · 用 WHATSAPP 下指令</div>
+  <h2>人在外面，<span class="hl">一句話交代</span></h2>
+  <div class="grid">
+    <div class="card"><div class="icon">🏖️</div><h3>請假</h3><p>「明天請特休一天」→ Muse 整理請假內容，<b>確認後</b>才送出。</p></div>
+    <div class="card"><div class="icon">☎️</div><h3>查分機</h3><p>「幫我查王美娟的分機」→ 查座位表回覆分機號碼。</p></div>
+    <div class="card"><div class="icon">🍱</div><h3>訂餐／訂位</h3><p>「我要訂牛奶牛肉鍋 1 份」→ 填好表單，停在送出前等你確認。</p></div>
+  </div>
+  <div class="note">原則不變：<b>送出前先確認</b>。Muse 先整理內容給你看，你說送出才送出。</div>
+  <div class="footer"><span>第三課</span><span>12</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">12 · 測試驗收</div>
+  <h2>測出 bug，<span class="hl">就是進度</span></h2>
+  <p class="lead">真實案例第一輪就抓到三個問題，整理成清單回報開發修正：</p>
+  <ul class="tick warn">
+    <li><b>建案下拉是空的</b>：後台建了建案，前台卻選不到，案件建案欄空白。</li>
+    <li><b>後台登入容易失效</b>：切換頁面就被導回登入頁，監視中斷。</li>
+    <li><b>進度查詢不顯示回覆</b>：客戶只看到狀態，不知道客服回了什麼。</li>
+  </ul>
+  <div class="ok">驗收清單：送單成功、30 秒自動出現、知識庫帶出正確、回應保存、狀態變更、查詢進度。逐項打勾，失敗附重現步驟。</div>
+  <div class="footer"><span>第三課</span><span>13</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">13 · 安全原則</div>
+  <h2>自動化越強，<span class="hl">界線越要清楚</span></h2>
+  <ul class="tick">
+    <li><b>密碼走安全輸入</b>：不貼聊天、不寫進提示詞；後台帳密由本人登入或安全保存。</li>
+    <li><b>測試資料標示</b>：假姓名假手機加「測試-」前綴，不動真實案件。</li>
+    <li><b>送出前確認</b>：回應、訂單、請假單，確認後才送；測試先選「僅記錄」。</li>
+    <li><b>不編造</b>：知識庫沒有的色碼、廠商、電話，寧可說專人確認，不亂猜。</li>
+    <li><b>個資保護</b>：客戶手機 Email 只在登入後台可見，前台查不到別人案件。</li>
+  </ul>
+  <div class="footer"><span>第三課</span><span>14</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">14 · 完整流程總覽</div>
+  <h2>從一句話，<span class="hl">到上線</span></h2>
+  <div class="flow">
+    <div class="card"><div class="icon">💬</div><h3>需求</h3><p>一句話說清楚</p></div><div class="arrow">→</div>
+    <div class="card"><div class="icon">📝</div><h3>提示詞</h3><p>Muse 整理規格</p></div><div class="arrow">→</div>
+    <div class="card"><div class="icon">💻</div><h3>開發</h3><p>VS Code／Gemini</p></div><div class="arrow">→</div>
+    <div class="card"><div class="icon">📚</div><h3>放知識庫</h3><p>廠商建材色碼</p></div><div class="arrow">→</div>
+    <div class="card"><div class="icon">🧪</div><h3>雙 Chrome 測試</h3><p>送單＋監視回應</p></div>
+  </div>
+  <div class="flow">
+    <div class="card"><div class="icon">🎬</div><h3>錄影</h3><p>4 倍速 DEMO</p></div><div class="arrow">→</div>
+    <div class="card"><div class="icon">🔧</div><h3>修正</h3><p>bug 清單回報</p></div><div class="arrow">→</div>
+    <div class="card"><div class="icon">📲</div><h3>WhatsApp 通知</h3><p>新單通知管理者</p></div><div class="arrow">→</div>
+    <div class="card"><div class="icon">🚀</div><h3>上線</h3><p>正式知識庫進駐</p></div>
+  </div>
+  <div class="footer"><span>第三課</span><span>15</span></div>
+</section>
+
+<section class="slide cover">
+  <div class="big-emoji">🎉</div>
+  <h2 style="color:#fff">第三課完成！</h2>
+  <p class="lead">你已經走完客服系統從設計、開發、知識庫、雙 Chrome 測試、自動回應到 WhatsApp 通知的完整流程。</p>
+  <div class="ok" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff">
+    課後作業：挑你工作上一個重複的表單或客服情境，用一句話交代 Muse 整理提示詞；先放 5 筆知識庫，再用兩個 Chrome 測一輪，把 bug 清單寫下來。</div>
+  <div class="footer"><span>下一課，敬請期待</span><span>LESSON 03 · END</span></div>
+</section>
+
+</main>
+<nav class="nav">
+  <button id="prev" type="button">← 上一頁</button>
+  <span id="counter">1 / 16</span>
+  <button id="next" type="button">下一頁 →</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+const counter=document.getElementById('counter'),bar=document.getElementById('progress');
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  counter.textContent=(i+1)+' / '+slides.length;
+  bar.style.width=((i+1)/slides.length*100)+'%';
+  prev.disabled=i===0; next.disabled=i===slides.length-1;
+  location.hash=i+1;
+  document.querySelectorAll('video').forEach(v=>{if(!slides[i].contains(v))v.pause();});
+}
+prev.onclick=()=>show(i-1); next.onclick=()=>show(i+1);
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='VIDEO')return;
+  if(['ArrowRight',' ','PageDown'].includes(e.key))show(i+1);
+  if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);
+  if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+});
+let tx=null;
+addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{
+  if(tx===null)return; const dx=e.changedTouches[0].clientX-tx;
+  if(dx<-50)show(i+1); if(dx>50)show(i-1); tx=null;
+},{passive:true});
+show(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body>
+</html>
