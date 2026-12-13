@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muse 教學｜第三課：自動填表、自動回應、WhatsApp 綁定</title>
+<title>Muse 教學｜第三課：用 WhatsApp 叫 Muse、幫你填表、幫你盯客服</title>
 <meta name="description" content="Muse 第三課：以建設公司客服系統為真實案例，從一句話需求、提示詞提交 VS Code 開發、知識庫、兩個 Chrome 測試、自動填表與自動回應，到 WhatsApp 綁定通知，完整流程附 4 倍速 DEMO 影片。">
 <style>
 :root{
@@ -103,204 +103,224 @@ video.demo{width:100%;max-height:52dvh;border-radius:20px;background:#10243e;box
 <main class="deck" id="deck">
 <section class="slide cover">
   <div><span class="badge">MUSE 教學 · 第三課</span></div>
-  <h1>自動填表、自動回應<br>客服系統從設計到測試</h1>
-  <p class="lead" style="margin-top:22px">用一個真實案例走完整流程：建設公司客戶服務系統——一句話下需求、寫提示詞給 VS Code 開發、放知識庫、兩個 Chrome 同時測試、自動回應，再綁 WhatsApp 通知管理者。</p>
+  <h1>只會打字，也可以<br>叫 Muse 幫你做事</h1>
+  <p class="lead" style="margin-top:22px">這一課由簡單到進階，一步一步來：先用手機 WhatsApp 叫 Muse，再讓它幫你填表，最後看它幫你盯著客服自動作業。不用懂電腦，會打字就夠了。</p>
   <div class="footer"><span>MUSE 教學文件</span><span>LESSON 03 · AUTO SERVICE</span></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">01 · 成果先行</div>
-  <h2>這一課完成後，<span class="hl">你會得到什麼</span></h2>
+  <div class="kicker">先看地圖</div>
+  <h2>今天學三件事，<span class="hl">由簡到繁</span></h2>
   <div class="grid">
-    <div class="card"><div class="icon">📝</div><h3>客戶需求單</h3><p>住戶手機填單送出，馬上拿到案件編號，可查進度。</p></div>
-    <div class="card"><div class="icon">🖥️</div><h3>管理後台</h3><p>左右一頁作業，30 秒自動更新，新單進來跳提示。</p></div>
-    <div class="card"><div class="icon">🤖</div><h3>自動填表＋回應</h3><p>Muse 前台送測試單、後台監視，知識庫帶出回應。</p></div>
+    <div class="card"><div class="icon">📱</div><h3>第一步：WhatsApp</h3><p>最簡單。手機打字，就能叫 Muse 訂位、點餐、取號。</p></div>
+    <div class="card"><div class="icon">📝</div><h3>第二步：自動填表</h3><p>把網頁交給 Muse，它幫你填請假單，你確認就好。</p></div>
+    <div class="card"><div class="icon">👀</div><h3>第三步：監視作業</h3><p>進階。Muse 盯著客服後台，新單進來自己處理。</p></div>
   </div>
-  <div class="ok">全程不用先學程式：你負責說清楚需求與驗收，Muse 寫提示詞、VS Code／Gemini 寫程式，Muse 再幫你測試找 bug。</div>
+  <div class="ok">最後還會告訴你：那套客服系統是怎麼一步一步做出來的。不懂程式，也做得到。</div>
   <div class="footer"><span>第三課</span><span>02</span></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">02 · 需求一句話</div>
-  <h2>先把想要的畫面，<span class="hl">說給 Muse 聽</span></h2>
-  <div class="prompt"><small>真實案例當時的需求，大意是這樣</small>「我們先做客服頁自動化：一個客戶需求單、一個管理後台，後台 30 秒自動更新，客戶送單進來就出現。我們是建設公司，客戶會問保固廠商、建材、油漆色碼、馬桶，系統有資料就能自動帶出回應。後台清單跟回應左右呈現，一頁完成作業。」</div>
-  <ul class="tick" style="margin-top:20px">
-    <li>講清楚四件事：<b>誰用、做什麼、畫面怎麼排、資料從哪來</b>。</li>
-    <li>不用講技術名詞，Muse 會把需求整理成開發提示詞。</li>
+  <div class="kicker">第一部分 · WHATSAPP 綁定</div>
+  <h2>不想在手機裝新 App？<span class="hl">用 WhatsApp 就好</span></h2>
+  <p class="lead">有些人不放心把 Muse 的 App 放進手機，沒關係。</p>
+  <ul class="tick" style="margin-top:18px">
+    <li>把 WhatsApp 和 Muse <b>綁定</b>（連起來）之後，你在 WhatsApp 打字，就等於在跟 Muse 說話。</li>
+    <li>出門在外、只有手機，也能叫它做事：訂位、點餐、查東西。</li>
+    <li>有重要消息，它也會用 WhatsApp 通知你。</li>
   </ul>
-  <div class="footer"><span>第三課</span><span>03</span></div>
+  <div class="note">記住一句話：<b>WhatsApp 就是你的遙控器</b>，打字就是按鈕。</div>
+  <div class="footer"><span>第三課 · 第一部分</span><span>03</span></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">03 · 系統設計</div>
-  <h2>前台收單，<span class="hl">後台一頁作業</span></h2>
-  <div class="grid2">
-    <div class="card"><div class="icon">📱</div><h3>客戶需求單（前台）</h3>
-      <p>姓名、手機、建案、棟別樓層戶別、問題類別、描述、照片上傳。送出顯示案件編號（如 CS-20261213-0002），可用編號＋手機查進度。</p></div>
-    <div class="card"><div class="icon">🗂️</div><h3>管理後台（左右分割）</h3>
-      <p>左邊案件清單、右邊詳情與回應，不跳頁。每 <b>30 秒自動更新</b>，新案件頂部醒目標示＋提示，編輯中的回應不被清掉。狀態：新進／處理中／已回覆／已結案。</p></div>
-  </div>
-  <div class="note">設計原則：客戶端越簡單越好；客服端一頁完成，不用在清單與詳情之間來回跳。</div>
-  <div class="footer"><span>第三課</span><span>04</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">04 · 知識庫</div>
-  <h2>客戶會問的，<span class="hl">就是知識庫要放的</span></h2>
-  <div class="kb">
-    <div class="card"><div class="icon">🛡️</div><h3>保固廠商</h3><p>工項、廠商、電話、保固年限、叫修流程</p></div>
-    <div class="card"><div class="icon">🎨</div><h3>油漆色碼</h3><p>廠牌、色號、適用位置、光澤度</p></div>
-    <div class="card"><div class="icon">🚽</div><h3>衛浴設備</h3><p>馬桶、龍頭廠牌型號、維修廠商</p></div>
-    <div class="card"><div class="icon">🪵</div><h3>建材資料</h3><p>地板、磁磚型號規格、供應商</p></div>
-    <div class="card"><div class="icon">🍳</div><h3>廚具</h3><p>瓦斯爐、抽油煙機型號與維修</p></div>
-    <div class="card"><div class="icon">🚪</div><h3>門窗五金</h3><p>大門門鎖、電子鎖型號</p></div>
-    <div class="card"><div class="icon">🏊</div><h3>公共設施</h3><p>開放時間、管理中心、維修聯絡</p></div>
-    <div class="card"><div class="icon">📋</div><h3>保固政策 FAQ</h3><p>保固範圍、報修流程、時效承諾</p></div>
-  </div>
-  <p class="lead" style="margin-top:20px">每筆知識寫成<b>可直接寄給客戶的句子</b>，加上關鍵字；開案件時依建案＋類別＋關鍵字自動帶出建議。</p>
-  <div class="footer"><span>第三課</span><span>05</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">05 · 提交開發</div>
-  <h2>提示詞寫好，<span class="hl">交給 VS Code／Gemini</span></h2>
-  <p class="lead">Muse 把需求整理成一份開發提示詞，你整份貼給 VS Code 或 Gemini 就能開始。重點清單：</p>
-  <ul class="tick">
-    <li><b>前台欄位與驗證</b>：必填、手機格式、照片限制、防重複送出。</li>
-    <li><b>後台版面</b>：左右分割、30 秒 AJAX 輪詢、不中斷編輯。</li>
-    <li><b>知識庫比對</b>：建案＋類別＋關鍵字，點選帶入回應框，<b>不自動寄出</b>。</li>
-    <li><b>權限與紀錄</b>：登入、角色、操作紀錄、客戶個資保護。</li>
-    <li>要求先給<b>資料庫結構與頁面清單</b>確認，再開始寫程式。</li>
-  </ul>
-  <div class="footer"><span>第三課</span><span>06</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">06 · 重要觀念</div>
-  <h2>兩個 Chrome，<span class="hl">同時動作</span></h2>
-  <div class="grid2">
-    <div class="card"><div class="icon">🌐</div><h3>Chrome A：前台送單</h3><p>模擬客戶，從需求單逐筆送出測試資料，每筆間隔約 30 秒。</p></div>
-    <div class="card"><div class="icon">👀</div><h3>Chrome B：後台監視</h3><p>停在案件管理頁不離開，靠 30 秒自動更新看新單進來，逐筆回應。</p></div>
-  </div>
-  <div class="note">關鍵：<b>後台不要跑去前台</b>。同一個分頁來回切，登入狀態容易失效，也看不到「新單自動出現」的效果。分工固定，測試才像真實情境。</div>
-  <div class="footer"><span>第三課</span><span>07</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">07 · 自動填表</div>
-  <h2>Muse 從前台，<span class="hl">逐筆送測試資料</span></h2>
-  <div class="prompt"><small>範例指令</small>「從這幫我送 3 筆資料：油漆色碼、馬桶漏水保固、健身房跑步機故障，每筆間隔 30 秒。」</div>
-  <ul class="tick" style="margin-top:20px">
-    <li>測試資料統一標示「<b>測試-</b>」前綴，假姓名、假手機，不碰真實客戶。</li>
-    <li>題目要涵蓋：知識庫有的（油漆、馬桶、建材）、沒有的（太陽能回饋金），兩種都要測。</li>
-    <li>每筆記錄案件編號與送出時間，後台對照是否準時出現。</li>
-  </ul>
-  <div class="footer"><span>第三課</span><span>08</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">08 · 自動回應</div>
-  <h2>新單進來，<span class="hl">知識庫帶出回應</span></h2>
+  <div class="kicker">第一部分 · 怎麼綁定</div>
+  <h2>綁定只要做一次，<span class="hl">跟著打就好</span></h2>
   <ol class="steps">
-    <li>後台清單自動出現新案件，跳「收到新案件」提示。</li>
-    <li>點開案件，右側顯示詳情與<b>知識庫建議</b>（依類別＋關鍵字比對）。</li>
-    <li>點選建議，內容<b>帶入回應框</b>，可再編輯。</li>
-    <li>寄送方式選「僅記錄」送出（測試不真寄），狀態改<b>已回覆</b>，加內部備註。</li>
-    <li>知識庫沒有的題目：回覆已收到、專人聯繫，<b>不編造色碼或廠商</b>。</li>
+    <li>在電腦打開 <b>muse.ai</b>，登入你的帳號。</li>
+    <li>找到「設定」或「連接」的地方，選 <b>WhatsApp</b>。</li>
+    <li>畫面會出現一個 QR Code（方方的圖案）或一組確認碼。</li>
+    <li>拿手機打開 WhatsApp，照畫面指示<b>掃一下</b>或輸入確認碼。</li>
+    <li>綁好後，在 WhatsApp 傳第一句話測試，例如：「你好，你是 Muse 嗎？」</li>
   </ol>
-  <div class="footer"><span>第三課</span><span>09</span></div>
+  <div class="ok">看不懂畫面時，直接打字問 Muse：「我要綁定 WhatsApp，下一步按哪裡？」它會一步一步帶你。</div>
+  <div class="footer"><span>第三課 · 第一部分</span><span>04</span></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">09 · DEMO 影片</div>
+  <div class="kicker">第一部分 · 打字範例</div>
+  <h2>綁好之後，<span class="hl">這樣打字叫它做事</span></h2>
+  <div class="grid">
+    <div class="card"><div class="icon">🍽️</div><h3>訂位</h3><p>「幫我訂明天晚上 7 點，合點壽司 4 個人，我的電話 09xx-xxx-xxx」</p></div>
+    <div class="card"><div class="icon">🍱</div><h3>點餐</h3><p>「我要訂牛奶牛肉鍋 1 份，不要辣」</p></div>
+    <div class="card"><div class="icon">☎️</div><h3>查分機</h3><p>「幫我查王美娟的分機」</p></div>
+  </div>
+  <div class="prompt"><small>打字小訣竅</small>把「什麼事、什麼時候、幾個人、你的電話」一次說清楚，它就不用一直反問你。</div>
+  <div class="footer"><span>第三課 · 第一部分</span><span>05</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第一部分 · 候位取號</div>
+  <h2>餐廳取號 QR Code，<span class="hl">交給它保管</span></h2>
+  <ol class="steps">
+    <li>在餐廳門口看到取號的 QR Code，先<b>拍照</b>。</li>
+    <li>把照片用 WhatsApp 傳給 Muse，打字說：「這是合點壽司的取號 QR Code，幫我存起來。」</li>
+    <li>下次想吃，人在路上就打字：「<b>幫我取號</b>，4 個人。」</li>
+    <li>它幫你掃碼取號，拿到號碼、快輪到你時，用 WhatsApp 通知你。</li>
+  </ol>
+  <div class="note">你不用站在門口等，也不用一直盯著手機看叫號。</div>
+  <div class="footer"><span>第三課 · 第一部分</span><span>06</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第一部分 · 重要原則</div>
+  <h2>送出之前，<span class="hl">一定先給你確認</span></h2>
+  <ul class="tick">
+    <li>訂位、點餐、取號之前，Muse 會先把內容整理好傳給你看。</li>
+    <li>你看過沒問題，回一句「好」或「送出」，它才真的送。</li>
+    <li>有錯就直接打字改：「改成 6 個人」「時間改 7 點半」。</li>
+    <li>它不確定、資料不夠時，會先問你，不會自己亂猜。</li>
+  </ul>
+  <div class="ok">所以不用怕打錯一句話就訂錯東西——最後點頭的人，永遠是你。</div>
+  <div class="footer"><span>第三課 · 第一部分</span><span>07</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第二部分 · 自動填表</div>
+  <h2>先在 Chrome 裝一個<span class="hl">小幫手</span></h2>
+  <p class="lead">想讓 Muse 幫你填網頁上的表格，要先在電腦的 Chrome 瀏覽器裝「擴充功能」。聽起來很難，其實就是按幾下：</p>
+  <ol class="steps">
+    <li>打開電腦上的 <b>Chrome</b>（彩色圓圈那個瀏覽器）。</li>
+    <li>照 Muse 給你的連結，進到安裝頁面。</li>
+    <li>按「<b>加到 Chrome</b>」，再按「新增擴充功能」。</li>
+    <li>裝好後，Chrome 右上角會多一個 Muse 的小圖示。</li>
+  </ol>
+  <div class="note">只裝一次，以後都可以用。卡住就打字問 Muse，它會一步一步帶你按。</div>
+  <div class="footer"><span>第三課 · 第二部分</span><span>08</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第二部分 · 把網頁交給它</div>
+  <h2>打開網頁，<span class="hl">打字告訴它填什麼</span></h2>
+  <ol class="steps">
+    <li>先自己打開要填的那個網頁（例如公司的請假頁），登入好。</li>
+    <li>把這個分頁<b>分享給 Muse</b>（按擴充功能圖示，或照它指示操作）。</li>
+    <li>打字說你要什麼，例如：「幫我填明天請特休一天。」</li>
+    <li>它會在網頁上一格一格幫你填，你在旁邊看著就好。</li>
+  </ol>
+  <div class="prompt"><small>你只要會打這一句</small>「這個網頁交給你，幫我填○○○，填好停在送出前給我看。」</div>
+  <div class="footer"><span>第三課 · 第二部分</span><span>09</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第二部分 · 範例：請假</div>
+  <h2>請假單，<span class="hl">它填、你確認</span></h2>
+  <div class="prompt"><small>在 WhatsApp 或電腦打字都可以</small>「我明天要請特休一天，幫我在人資系統填請假單。」</div>
+  <ul class="tick" style="margin-top:20px">
+    <li>它打開請假頁，填好日期、假別、事由。</li>
+    <li>填好<b>停在送出前</b>，把內容整理給你看。</li>
+    <li>你說「送出」，它才按下去；有錯你打字改。</li>
+    <li>少了必填的資料（例如代理人），它會先問你，不亂填。</li>
+  </ul>
+  <div class="footer"><span>第三課 · 第二部分</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第二部分 · 其他表格也一樣</div>
+  <h2>會填一張，<span class="hl">張張都會填</span></h2>
+  <div class="grid">
+    <div class="card"><div class="icon">💻</div><h3>資產表單</h3><p>「幫我填資產處置單，編號 R009988，筆電環保回收」→ 填好等你確認。</p></div>
+    <div class="card"><div class="icon">🍲</div><h3>團購訂餐</h3><p>「我要訂牛奶牛肉鍋 1 份」→ 在公司團購頁填好品項數量金額。</p></div>
+    <div class="card"><div class="icon">📋</div><h3>申請表</h3><p>「幫我填資訊系統申請表，入職用」→ 缺哪格先問你，不猜。</p></div>
+  </div>
+  <div class="note">原則都一樣：<b>缺資料先問、不亂猜、送出前確認</b>。你說先不要送出，它就停在那裡。</div>
+  <div class="footer"><span>第三課 · 第二部分</span><span>11</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第三部分 · 監視應用</div>
+  <h2>進階：讓它<span class="hl">盯著客服後台</span></h2>
+  <p class="lead">以售後服務為例：客戶在網頁送出問題（油漆色碼、馬桶漏水……），客服後台每 30 秒自動更新一次。</p>
+  <ul class="tick" style="margin-top:16px">
+    <li>Muse 停在後台頁面<b>監視</b>，新案件一進來馬上看到。</li>
+    <li>它點開案件，從事先放好的<b>知識庫</b>找答案（廠商、色碼、型號）。</li>
+    <li>把答案帶入回應、送出、改狀態，全程不用人盯著螢幕。</li>
+    <li>遇到它處理不了的，用 <b>WhatsApp 聯絡你</b>，請你決定。</li>
+  </ul>
+  <div class="footer"><span>第三課 · 第三部分</span><span>12</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第三部分 · 兩個 CHROME</div>
+  <h2>一個送單、一個監視，<span class="hl">不要混在一起</span></h2>
+  <div class="grid2">
+    <div class="card"><div class="icon">🌐</div><h3>Chrome A：客戶那邊</h3><p>模擬客戶，在需求單頁面一筆一筆送出問題。</p></div>
+    <div class="card"><div class="icon">👀</div><h3>Chrome B：客服後台</h3><p>Muse 只停在後台監視，新單出現就處理，<b>不跑去前台</b>。</p></div>
+  </div>
+  <div class="note">為什麼要分開？同一個視窗來回切，登入容易失效，也看不到「新單自己跳出來」的效果。就像櫃檯和辦公室要分開，事情才順。</div>
+  <div class="footer"><span>第三課 · 第三部分</span><span>13</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">第三部分 · DEMO 影片</div>
   <h2>實際錄影，<span class="hl">4 倍速 19 秒看完</span></h2>
   <video class="demo" src="assets/lesson-03-demo-4x.mp4" controls playsinline preload="metadata"></video>
-  <p class="lead" style="margin-top:16px">後台監視畫面：新案件自動出現、點開、知識庫帶出、回應送出。原速錄影後加速 4 倍，方便教學與分享。</p>
-  <div class="footer"><span>第三課</span><span>10</span></div>
+  <p class="lead" style="margin-top:16px">畫面是客服後台：新案件自己出現、點開、知識庫答案帶出來、回應送出。這就是「監視自動作業」的樣子。</p>
+  <div class="footer"><span>第三課 · 第三部分</span><span>14</span></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">10 · WHATSAPP 綁定</div>
-  <h2>綁好 WhatsApp，<span class="hl">管理者即時收到通知</span></h2>
-  <ol class="steps">
-    <li>在 Muse 裡開啟 WhatsApp 連接，依畫面指示完成綁定（掃碼或驗證）。</li>
-    <li>綁定後，Muse 可以用 WhatsApp 通知你，也能在 WhatsApp 對話裡接指令。</li>
-    <li>通知原則：<b>新案件、異常、待確認才通知；正常保持安靜</b>，不洗版。</li>
-  </ol>
-  <div class="ok">實例：網站監測異常與恢復、漏打卡、新客服案件，都只在需要你注意時才跳 WhatsApp。</div>
-  <div class="footer"><span>第三課</span><span>11</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">11 · 用 WHATSAPP 下指令</div>
-  <h2>人在外面，<span class="hl">一句話交代</span></h2>
-  <div class="grid">
-    <div class="card"><div class="icon">🏖️</div><h3>請假</h3><p>「明天請特休一天」→ Muse 整理請假內容，<b>確認後</b>才送出。</p></div>
-    <div class="card"><div class="icon">☎️</div><h3>查分機</h3><p>「幫我查王美娟的分機」→ 查座位表回覆分機號碼。</p></div>
-    <div class="card"><div class="icon">🍱</div><h3>訂餐／訂位</h3><p>「我要訂牛奶牛肉鍋 1 份」→ 填好表單，停在送出前等你確認。</p></div>
-  </div>
-  <div class="note">原則不變：<b>送出前先確認</b>。Muse 先整理內容給你看，你說送出才送出。</div>
-  <div class="footer"><span>第三課</span><span>12</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">12 · 測試驗收</div>
-  <h2>測出 bug，<span class="hl">就是進度</span></h2>
-  <p class="lead">真實案例第一輪就抓到三個問題，整理成清單回報開發修正：</p>
-  <ul class="tick warn">
-    <li><b>建案下拉是空的</b>：後台建了建案，前台卻選不到，案件建案欄空白。</li>
-    <li><b>後台登入容易失效</b>：切換頁面就被導回登入頁，監視中斷。</li>
-    <li><b>進度查詢不顯示回覆</b>：客戶只看到狀態，不知道客服回了什麼。</li>
-  </ul>
-  <div class="ok">驗收清單：送單成功、30 秒自動出現、知識庫帶出正確、回應保存、狀態變更、查詢進度。逐項打勾，失敗附重現步驟。</div>
-  <div class="footer"><span>第三課</span><span>13</span></div>
-</section>
-
-<section class="slide">
-  <div class="kicker">13 · 安全原則</div>
-  <h2>自動化越強，<span class="hl">界線越要清楚</span></h2>
+  <div class="kicker">第三部分 · 有狀況怎麼辦</div>
+  <h2>它搞不定的，<span class="hl">WhatsApp 找你</span></h2>
   <ul class="tick">
-    <li><b>密碼走安全輸入</b>：不貼聊天、不寫進提示詞；後台帳密由本人登入或安全保存。</li>
-    <li><b>測試資料標示</b>：假姓名假手機加「測試-」前綴，不動真實案件。</li>
-    <li><b>送出前確認</b>：回應、訂單、請假單，確認後才送；測試先選「僅記錄」。</li>
-    <li><b>不編造</b>：知識庫沒有的色碼、廠商、電話，寧可說專人確認，不亂猜。</li>
-    <li><b>個資保護</b>：客戶手機 Email 只在登入後台可見，前台查不到別人案件。</li>
+    <li>知識庫裡<b>有答案</b>的：它直接回應，不吵你。</li>
+    <li>知識庫<b>沒有答案</b>的：它先回客戶「已收到，專人確認」，同時 WhatsApp 通知你。</li>
+    <li>它<b>不會亂編</b>色碼、廠商、電話——寧可問你，也不給錯答案。</li>
+    <li>正常沒事的時候保持安靜，不會一直傳訊息洗版。</li>
   </ul>
-  <div class="footer"><span>第三課</span><span>14</span></div>
+  <div class="ok">你只需要處理它傳給你的那幾件，其他它都先擋下來了。</div>
+  <div class="footer"><span>第三課 · 第三部分</span><span>15</span></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">14 · 完整流程總覽</div>
-  <h2>從一句話，<span class="hl">到上線</span></h2>
-  <div class="flow">
-    <div class="card"><div class="icon">💬</div><h3>需求</h3><p>一句話說清楚</p></div><div class="arrow">→</div>
-    <div class="card"><div class="icon">📝</div><h3>提示詞</h3><p>Muse 整理規格</p></div><div class="arrow">→</div>
-    <div class="card"><div class="icon">💻</div><h3>開發</h3><p>VS Code／Gemini</p></div><div class="arrow">→</div>
-    <div class="card"><div class="icon">📚</div><h3>放知識庫</h3><p>廠商建材色碼</p></div><div class="arrow">→</div>
-    <div class="card"><div class="icon">🧪</div><h3>雙 Chrome 測試</h3><p>送單＋監視回應</p></div>
-  </div>
-  <div class="flow">
-    <div class="card"><div class="icon">🎬</div><h3>錄影</h3><p>4 倍速 DEMO</p></div><div class="arrow">→</div>
-    <div class="card"><div class="icon">🔧</div><h3>修正</h3><p>bug 清單回報</p></div><div class="arrow">→</div>
-    <div class="card"><div class="icon">📲</div><h3>WhatsApp 通知</h3><p>新單通知管理者</p></div><div class="arrow">→</div>
-    <div class="card"><div class="icon">🚀</div><h3>上線</h3><p>正式知識庫進駐</p></div>
-  </div>
-  <div class="footer"><span>第三課</span><span>15</span></div>
+  <div class="kicker">加強說明 · 這套客服怎麼來的（上）</div>
+  <h2>一步一步，<span class="hl">其實你也做得到</span></h2>
+  <ol class="steps">
+    <li><b>先說需求</b>：用一句話告訴 Muse 你想要什麼（客戶需求單＋後台左右一頁＋30 秒更新＋知識庫帶出回應）。</li>
+    <li><b>請它生成工作提示詞</b>：Muse 把你的話整理成一份清楚的開發說明書。</li>
+    <li><b>提交 VS Code</b>：把提示詞整份貼給 VS Code／Gemini，它負責寫程式。</li>
+    <li>你不用看懂程式，你只要看畫面是不是你要的。</li>
+  </ol>
+  <div class="note">分工很簡單：<b>你說需求、Muse 寫說明書、VS Code 寫程式</b>。</div>
+  <div class="footer"><span>第三課 · 加強說明</span><span>16</span></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">加強說明 · 這套客服怎麼來的（下）</div>
+  <h2>放資料、測試、<span class="hl">修正再上線</span></h2>
+  <ol class="steps">
+    <li><b>放知識庫</b>：保固廠商、建材、油漆色碼、馬桶型號，一筆一筆放進去。</li>
+    <li><b>自動化測試</b>：Muse 從前台送測試單、後台監視回應，兩邊同時動作。</li>
+    <li><b>找 bug</b>：例如建案選不到、登入容易失效、客戶看不到回覆內容，整理成清單。</li>
+    <li><b>修正再測</b>：清單交回 VS Code 改，改完再測一輪，沒問題才上線。</li>
+  </ol>
+  <div class="ok">不懂程式也能這樣做：你負責說需求和確認，Muse 負責寫提示詞和測試。</div>
+  <div class="footer"><span>第三課 · 加強說明</span><span>17</span></div>
 </section>
 
 <section class="slide cover">
   <div class="big-emoji">🎉</div>
   <h2 style="color:#fff">第三課完成！</h2>
-  <p class="lead">你已經走完客服系統從設計、開發、知識庫、雙 Chrome 測試、自動回應到 WhatsApp 通知的完整流程。</p>
+  <p class="lead">記住順序就好：先綁 WhatsApp 用手機叫它，再學自動填表，最後看監視自動作業。會打字，就能開始。</p>
   <div class="ok" style="background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff">
-    課後作業：挑你工作上一個重複的表單或客服情境，用一句話交代 Muse 整理提示詞；先放 5 筆知識庫，再用兩個 Chrome 測一輪，把 bug 清單寫下來。</div>
+    課後作業：先完成 WhatsApp 綁定，傳一句話叫它做一件小事（查分機或訂位）；再挑一張你常填的表，把網頁交給它填一次，記得送出前先確認。</div>
   <div class="footer"><span>下一課，敬請期待</span><span>LESSON 03 · END</span></div>
 </section>
 
 </main>
 <nav class="nav">
   <button id="prev" type="button">← 上一頁</button>
-  <span id="counter">1 / 16</span>
+  <span id="counter">1 / 18</span>
   <button id="next" type="button">下一頁 →</button>
 </nav>
 <script>

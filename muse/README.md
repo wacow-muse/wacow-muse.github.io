@@ -27,4 +27,4 @@
 
 1. **第一課**（lesson-01-getting-started.html）：申請介紹 muse.ai、查看點數／用量、隱私教學、申請 Muse Mail、第一次寄信、測試任務（工作日 17:35 下班打卡 email 提醒）
 2. **第二課**（lesson-02-github-first-page.html）：把想法即時具現化的成果表達、用 Muse 申請 GitHub、放上第一個頁面（GitHub Pages／自訂網域），房屋代銷應用範例（區域行情、周邊美食、Google Map 互動、Open Data），互動範例頁 demo-housing-map.html（板橋生活圈），並附送花動畫頁（../iloveyou.html）實際截圖作為生活範例
-3. **第三課**（lesson-03-auto-service.html）：自動填表、自動回應、WhatsApp 綁定——以建設公司客服系統為真實案例，從一句話需求、提示詞提交 VS Code／Gemini 開發、知識庫（保固廠商／建材／油漆色碼／衛浴）、兩個 Chrome 同時測試（前台送單＋後台監視）、自動回應、測試驗收與安全原則，附 4 倍速 DEMO 影片 assets/lesson-03-demo-4x.mp4
+3. **第三課**（lesson-03-auto-service.html）：只會打字也可以——受眾為不太懂電腦的人，由簡到繁：先 WhatsApp 綁定（手機叫 Muse 訂位／點餐／候位 QR Code 取號，給不想裝 App 的人）、再自動填表（安裝 Chrome 擴充、分享分頁、請假等表單送出前確認）、再監視應用（以售後服務為例，監視 Chrome 後台自動作業、有狀況 WhatsApp 聯絡，附 4 倍速 DEMO 影片 assets/lesson-03-demo-4x.mp4），最後加強說明客服系統如何一步一步做出來（Muse 生成工作提示詞、提交 VS Code、放知識庫、自動化測試找 bug、修正上線）
