@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:05:04.074820Z",
+  "generated_at": "2026-12-18T18:14:54.702345Z",
   "all_up": true,
   "sites": [
     {
@@ -7,9 +7,9 @@
       "url": "https://minpaku.ctrla.me/",
       "up": true,
       "http_status": 200,
-      "response_ms": 551,
+      "response_ms": 514,
       "error": null,
-      "checked_at": "2026-12-18T17:05:04.074820Z",
+      "checked_at": "2026-12-18T18:14:54.702345Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
@@ -17,9 +17,9 @@
       "url": "https://www.aagd.com.tw/",
       "up": true,
       "http_status": 200,
-      "response_ms": 672,
+      "response_ms": 785,
       "error": null,
-      "checked_at": "2026-12-18T17:05:04.074820Z",
+      "checked_at": "2026-12-18T18:14:54.702345Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
@@ -27,9 +27,9 @@
       "url": "https://www.lihshinn.com/",
       "up": true,
       "http_status": 200,
-      "response_ms": 1938,
+      "response_ms": 1821,
       "error": null,
-      "checked_at": "2026-12-18T17:05:04.074820Z",
+      "checked_at": "2026-12-18T18:14:54.702345Z",
       "since": "2026-12-11T21:08:18.213129Z"
     },
     {
@@ -37,9 +37,9 @@
       "url": "https://www.hisir.com.tw/about.php",
       "up": true,
       "http_status": 200,
-      "response_ms": 1330,
+      "response_ms": 1047,
       "error": null,
-      "checked_at": "2026-12-18T17:05:04.074820Z",
+      "checked_at": "2026-12-18T18:14:54.702345Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
@@ -47,9 +47,9 @@
       "url": "https://shoushin.tw/",
       "up": true,
       "http_status": 200,
-      "response_ms": 1636,
+      "response_ms": 1794,
       "error": null,
-      "checked_at": "2026-12-18T17:05:04.074820Z",
+      "checked_at": "2026-12-18T18:14:54.702345Z",
       "since": "2026-12-11T21:08:18.213129Z"
     }
   ]
