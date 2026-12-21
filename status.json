@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T05:51:19.329909Z",
+  "generated_at": "2026-12-21T07:00:13.601473Z",
   "all_up": true,
   "sites": [
     {
@@ -7,9 +7,9 @@
       "url": "https://minpaku.ctrla.me/",
       "up": true,
       "http_status": 200,
-      "response_ms": 551,
+      "response_ms": 418,
       "error": null,
-      "checked_at": "2026-12-21T05:51:19.329909Z",
+      "checked_at": "2026-12-21T07:00:13.601473Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
@@ -17,19 +17,19 @@
       "url": "https://www.aagd.com.tw/",
       "up": true,
       "http_status": 200,
-      "response_ms": 610,
+      "response_ms": 712,
       "error": null,
-      "checked_at": "2026-12-21T05:51:19.329909Z",
+      "checked_at": "2026-12-21T07:00:13.601473Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
       "name": "www.lihshinn.com",
       "url": "https://www.lihshinn.com/",
       "up": true,
-      "http_status": 403,
-      "response_ms": 1088,
-      "error": "HTTP 403（監測請求被網站防護擋下，網站本身有回應）",
-      "checked_at": "2026-12-21T05:51:19.329909Z",
+      "http_status": 200,
+      "response_ms": 1963,
+      "error": null,
+      "checked_at": "2026-12-21T07:00:13.601473Z",
       "since": "2026-12-11T21:08:18.213129Z"
     },
     {
@@ -37,9 +37,9 @@
       "url": "https://www.hisir.com.tw/about.php",
       "up": true,
       "http_status": 200,
-      "response_ms": 1675,
+      "response_ms": 779,
       "error": null,
-      "checked_at": "2026-12-21T05:51:19.329909Z",
+      "checked_at": "2026-12-21T07:00:13.601473Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
@@ -47,9 +47,9 @@
       "url": "https://shoushin.tw/",
       "up": true,
       "http_status": 200,
-      "response_ms": 1939,
+      "response_ms": 1481,
       "error": null,
-      "checked_at": "2026-12-21T05:51:19.329909Z",
+      "checked_at": "2026-12-21T07:00:13.601473Z",
       "since": "2026-12-11T21:08:18.213129Z"
     }
   ]
