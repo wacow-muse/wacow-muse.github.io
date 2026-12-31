@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:28:16.053320Z",
+  "generated_at": "2026-12-31T13:01:16.463988Z",
   "all_up": true,
   "sites": [
     {
@@ -7,9 +7,9 @@
       "url": "https://minpaku.ctrla.me/",
       "up": true,
       "http_status": 200,
-      "response_ms": 384,
+      "response_ms": 585,
       "error": null,
-      "checked_at": "2026-12-31T11:28:16.053320Z",
+      "checked_at": "2026-12-31T13:01:16.463988Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
@@ -17,19 +17,19 @@
       "url": "https://www.aagd.com.tw/",
       "up": true,
       "http_status": 200,
-      "response_ms": 779,
+      "response_ms": 507,
       "error": null,
-      "checked_at": "2026-12-31T11:28:16.053320Z",
+      "checked_at": "2026-12-31T13:01:16.463988Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
       "name": "www.lihshinn.com",
       "url": "https://www.lihshinn.com/",
       "up": true,
-      "http_status": 200,
-      "response_ms": 1654,
-      "error": null,
-      "checked_at": "2026-12-31T11:28:16.053320Z",
+      "http_status": 403,
+      "response_ms": 936,
+      "error": "HTTP 403（監測請求被網站防護擋下，網站本身有回應）",
+      "checked_at": "2026-12-31T13:01:16.463988Z",
       "since": "2026-12-11T21:08:18.213129Z"
     },
     {
@@ -37,19 +37,19 @@
       "url": "https://www.hisir.com.tw/about.php",
       "up": true,
       "http_status": 200,
-      "response_ms": 764,
+      "response_ms": 1541,
       "error": null,
-      "checked_at": "2026-12-31T11:28:16.053320Z",
+      "checked_at": "2026-12-31T13:01:16.463988Z",
       "since": "2026-12-11T21:03:35.097740Z"
     },
     {
       "name": "shoushin.tw",
       "url": "https://shoushin.tw/",
       "up": true,
-      "http_status": 200,
-      "response_ms": 1192,
-      "error": null,
-      "checked_at": "2026-12-31T11:28:16.053320Z",
+      "http_status": 403,
+      "response_ms": 604,
+      "error": "HTTP 403（監測請求被網站防護擋下，網站本身有回應）",
+      "checked_at": "2026-12-31T13:01:16.463988Z",
       "since": "2026-12-11T21:08:18.213129Z"
     }
   ]
